@@ -261,9 +261,40 @@ environment variables. The same directory is used for inventory and recognition;
 it replaces the default model location, so include English alongside other packs.
 Restart your MCP client after installing packs or changing its environment, then
 scan again. A reliable detection of a language whose pack is absent remains
-unchecked even when the English reader reports high OCR confidence. Short English
-pages can use a good English read without installing all eight packs; low-quality
-or unread pages still require review.
+unchecked even when the English reader reports high OCR confidence. Weak or
+non-English-leaning uncertain reads with only English installed also remain
+unchecked (`missing_pack`) rather than reporting `ok`, while clean English
+pages still verify without installing all eight packs. Low-quality or unread
+pages always require review.
+
+## Tool behaviour notes
+
+- **Do not open PDFs with other tools:** the server instructs agents not to open
+  or read source PDFs or redacted copies with other file tools, to use `check`
+  for automated inspection, and to ask you to open the file when a visual look
+  is needed.
+- **Lists for names and other identifiers:** `scan` results include a fixed
+  `note` reminding that names, places, vehicle numbers and other identifiers are
+  found only from a list (`edit_list`). `redact` results include a fixed `note`
+  confirming that checks verify selected and listed values only.
+- **Selecting one finding removes all copies:** selecting a single finding ID
+  redacts every occurrence of that value across every page and file in the
+  export, including occurrences detection did not flag. Verification remains
+  unchanged.
+- **Per-file errors:** `scan` reports each file separately. A failed file gets a
+  fixed `error` code (`encrypted`, `damaged`, `too_large`, `unsupported`, or
+  `unavailable`) and no findings while other files continue normally. `redact`
+  skips failed files and lists their supplied paths and codes in `not_redacted`;
+  if every file failed, nothing is saved or billed. Empty-user-password PDFs are
+  supported. Dynamic XFA forms (with no AcroForm fields) return `unsupported`
+  and must first be saved as a flattened PDF.
+- **Bounded memory caches:** scans and export candidates expire after 15
+  minutes. At most four of each are held in memory: a new scan replaces the
+  oldest scan; a new export replaces the oldest saved export first, or the
+  oldest unsaved candidate if none are saved. An evicted scan must be scanned
+  again; an evicted unsaved export must be prepared again. Saved copies and
+  durable billing receipts are retained, so pending debits can be recovered
+  using the same idempotency key.
 
 ## Uninstall and revoke
 
