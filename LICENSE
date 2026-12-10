@@ -1,0 +1,29 @@
+RedactOnce MCP Server License
+
+Copyright (c) 2026 OPSAFLOW SAS. All rights reserved.
+
+The RedactOnce MCP server (the "Software") is published by OPSAFLOW SAS, the
+operator of RedactOnce (https://redactonce.com).
+
+1. Use. You may download, install and use the Software free of charge with a
+   RedactOnce account, under the RedactOnce Terms at https://redactonce.com/terms
+   (the "Terms"). The Terms apply to your use of the Software and of the
+   RedactOnce service it connects to, including how exported pages are counted
+   and paid for.
+
+2. Copies. You may copy the unmodified release files, and share them with
+   others together with this license. You may not distribute modified copies
+   of the Software or of its binaries, including repackaged or altered builds.
+
+3. No warranty beyond the Terms. The Software is provided as it is. It comes
+   with no warranty, and OPSAFLOW SAS accepts no liability for it, beyond what
+   the Terms provide. Nothing in this license limits rights you have by law
+   that cannot be limited.
+
+4. Third-party components. The Software includes third-party components that
+   are licensed under their own terms. They are listed, with their licenses,
+   in THIRD_PARTY_NOTICES.txt, which is shipped in each release archive.
+   Those licenses apply to those components, and nothing in this license
+   restricts the rights they grant.
+
+Questions about this license: support@redactonce.com
